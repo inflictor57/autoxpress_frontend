@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <section class="metrics-grid" aria-label="Daily summary">
+          <div class="metric-box">
+            <div class="metric-label">Today&#39;s Sales Total</div>
+            <div class="metric-value" id="total_sales_today">UGX 0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Number of Sales Today</div>
+            <div class="metric-value" id="sales_count_today">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Low-Stock Items</div>
+            <div class="metric-value" id="low_stock_count">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Outstanding Balances</div>
+            <div class="metric-value" id="outstanding_balance">UGX 0</div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Recent sales">
+          <div class="panel-header">
+            <h2 class="panel-title">Recent Sales</h2>
+            <a href="sales-history.html" class="panel-link">View all sales</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sale ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Payment Type</th>
+                  <th class="num">Total (UGX)</th>
+                </tr>
+              </thead>
+              <tbody id="recent-sales-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Low stock items">
+          <div class="panel-header">
+            <h2 class="panel-title">Low Stock Items</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="num">Qty Remaining</th>
+                </tr>
+              </thead>
+              <tbody id="low-stock-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

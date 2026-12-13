@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Sale</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">New Sale</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <form id="sale-form">
+          <section class="panel" aria-label="Sale details">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customer">Customer</label>
+                <select id="customer" name="customer" required></select>
+              </div>
+              <div class="form-group">
+                <span class="field-label">Payment Type</span>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="payment_type"
+                      value="Cash"
+                      checked
+                    />
+                    Cash
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="payment_type" value="Deferred" />
+                    Deferred
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="amount_paid_now">Amount Paid Now (UGX)</label>
+                <input
+                  type="number"
+                  id="amount_paid_now"
+                  name="amount_paid_now"
+                  min="0"
+                  value="0"
+                  required
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Add item">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="batch">Batch</label>
+                <select id="batch" name="batch"></select>
+              </div>
+              <div class="form-group qty-group">
+                <label for="quantity">Quantity</label>
+                <input
+                  type="number"
+                  id="quantity"
+                  name="quantity"
+                  min="1"
+                  value="1"
+                />
+              </div>
+              <div>
+                <button type="button" id="add-item-btn" class="btn-secondary">
+                  Add
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Sale items">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Unit price</th>
+                    <th class="num">Line total</th>
+                    <th>Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="sale-items-body"></tbody>
+              </table>
+            </div>
+            <div class="grand-total-row">
+              <span>Grand total:</span>
+              <span id="grand_total">UGX 0</span>
+            </div>
+          </section>
+
+          <div class="bottom-actions">
+            <button type="submit" class="btn-primary">Save Sale</button>
+          </div>
+        </form>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/new-sale.js"></script>
+  </body>
+</html>

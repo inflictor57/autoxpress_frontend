@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Products</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <section class="panel" aria-label="Product form">
+          <form id="product-form" class="product-form">
+            <input type="hidden" id="product_id" name="product_id" />
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="brand">Brand</label>
+              <input type="text" id="brand" name="brand" required />
+            </div>
+            <div class="form-group">
+              <label for="item_condition">Condition</label>
+              <select id="item_condition" name="item_condition" required>
+                <option value="New">New</option>
+                <option value="Used">Used</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save</button>
+              <button type="reset" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Products list">
+          <div class="table-toolbar">
+            <input
+              type="search"
+              id="product-search"
+              name="search"
+              class="search-input"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Brand</th>
+                  <th>Condition</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/products.js"></script>
+  </body>
+</html>

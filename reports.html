@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Reports</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <section class="panel" aria-label="Report controls">
+          <form id="report-form" class="report-form">
+            <div class="form-group">
+              <label for="date_from">Date From</label>
+              <input type="date" id="date_from" name="date_from" />
+            </div>
+            <div class="form-group">
+              <label for="date_to">Date To</label>
+              <input type="date" id="date_to" name="date_to" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Generate</button>
+              <button type="button" id="print-btn" class="btn-secondary">
+                Print
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="reports-grid">
+          <section class="panel" aria-label="Stock levels">
+            <h2 class="panel-title">Stock levels</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty remaining</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-levels-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Sales summary">
+            <h2 class="panel-title">Sales summary</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th class="num">Total sales</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-summary-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Outstanding debts">
+            <h2 class="panel-title">Outstanding debts</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="debts-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Clinic income">
+            <h2 class="panel-title">Clinic income</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="clinic-income-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/reports.js"></script>
+  </body>
+</html>

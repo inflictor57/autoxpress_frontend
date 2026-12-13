@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales History</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Sales History</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <section class="panel" aria-label="Sales filters">
+          <form id="filter-form" class="filter-form">
+            <div class="form-group">
+              <label for="date_from">Date From</label>
+              <input type="date" id="date_from" name="date_from" />
+            </div>
+            <div class="form-group">
+              <label for="date_to">Date To</label>
+              <input type="date" id="date_to" name="date_to" />
+            </div>
+            <div class="form-group">
+              <label for="customer">Customer</label>
+              <select id="customer" name="customer"></select>
+            </div>
+            <div class="form-group">
+              <label for="payment_type">Payment Type</label>
+              <select id="payment_type" name="payment_type">
+                <option value="all">All</option>
+                <option value="Cash">Cash</option>
+                <option value="Deferred">Deferred</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Search</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Sales history list">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sale ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Payment type</th>
+                  <th class="num">Total</th>
+                  <th class="num">Paid</th>
+                  <th class="num">Balance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sales-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Receipt">
+          <h2 class="panel-title">Receipt</h2>
+          <div id="receipt-details" class="receipt-body"></div>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/sales-history.js"></script>
+  </body>
+</html>

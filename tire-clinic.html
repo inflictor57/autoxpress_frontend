@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tire Clinic</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Tire Clinic</h1>
+          </div>
+          <div class="page-meta">
+            <span id="current-user"></span> · <span id="current-date"></span>
+          </div>
+        </header>
+
+        <section class="panel" aria-label="Tire clinic job form">
+          <form id="job-form" class="job-form">
+            <input type="hidden" id="job_id" name="job_id" />
+            <div class="form-group">
+              <label for="customer">Customer</label>
+              <select id="customer" name="customer" required></select>
+            </div>
+            <div class="form-group">
+              <label for="service">Service</label>
+              <select id="service" name="service" required></select>
+            </div>
+            <div class="form-group">
+              <label for="vehicle_reg">Vehicle Reg</label>
+              <input type="text" id="vehicle_reg" name="vehicle_reg" required />
+            </div>
+            <div class="form-group">
+              <label for="job_date">Job Date</label>
+              <input type="date" id="job_date" name="job_date" required />
+            </div>
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status" name="status" required>
+                <option value="Pending">Pending</option>
+                <option value="In progress">In progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Save</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Tire clinic jobs">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Customer</th>
+                  <th>Service</th>
+                  <th>Vehicle</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobs-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Services">
+          <h2 class="panel-title">Services</h2>
+          <form id="service-form" class="service-form">
+            <input type="hidden" id="service_id" name="service_id" />
+            <div class="form-group">
+              <label for="service_name">Service Name</label>
+              <input
+                type="text"
+                id="service_name"
+                name="service_name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="price">Price (UGX)</label>
+              <input type="number" id="price" name="price" min="0" required />
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Save</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th class="num">Price</th>
+                </tr>
+              </thead>
+              <tbody id="services-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/tire-clinic.js"></script>
+  </body>
+</html>
