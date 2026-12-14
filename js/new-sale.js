@@ -1,8 +1,8 @@
 (function () {
   const form = $("sale-form");
   const paidInput = $("amount_paid_now");
-  let batches = []; // batches that still have stock (from the backend)
-  let cart = []; // the lines of the sale being built: { batch_id, product, unit_price, quantity }
+  let batches = []; 
+  let cart = []; 
 
   async function loadData() {
     const results = await Promise.all([
@@ -34,7 +34,7 @@
     }, 0);
   }
 
-  // Cash = the customer pays everything now. Deferred = type the deposit (can be 0).
+
   function syncPaidInput() {
     if (paymentType() === "Cash") {
       paidInput.value = cartTotal();
@@ -137,7 +137,7 @@
     }
     const user = getUser();
     const body = {
-      user_id: user ? user.user_id : undefined, // who served the sale (optional for the backend)
+      user_id: user ? user.user_id : undefined,
       customer_id: Number($("customer").value),
       payment_type: paymentType(),
       amount_paid_now: paidInput.value === "" ? 0 : Number(paidInput.value),
@@ -157,7 +157,7 @@
       cart = [];
       form.reset();
       renderCart();
-      await loadData(); // stock has changed
+      await loadData();
     } catch (e) {
       showMessage(e.message, "error");
     }

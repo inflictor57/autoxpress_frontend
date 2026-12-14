@@ -1,9 +1,3 @@
-// Tiny dev server with no dependencies: serves this folder on http://localhost:5500
-// and forwards every /api/... request to the Java backend on http://localhost:8080.
-// Because the browser only ever talks to port 5500, no CORS is needed.
-//
-// Run:  node dev-server.js        (optional: BACKEND_PORT=8080 PORT=5500)
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");

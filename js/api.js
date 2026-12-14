@@ -1,7 +1,3 @@
-// Shared helpers used by every page. Loaded BEFORE sidebar.js and the page's own script.
-
-// Same-origin path: the dev proxy (dev-server.js or the VS Code Live Server proxy in .vscode/settings.json)
-// forwards /api/... to the Java backend on http://localhost:8080. No CORS is needed this way.
 const API_BASE = "/api";
 const TOKEN_KEY = "autoxpress_token";
 const USER_KEY = "autoxpress_user";
@@ -27,8 +23,7 @@ function clearSession() {
   localStorage.removeItem(USER_KEY);
 }
 
-// Talks to the backend. Usage: const data = await api('/products');
-//                             await api('/products', { method: 'POST', body: { name: 'X' } });
+
 async function api(path, options) {
   options = options || {};
   const headers = { "Content-Type": "application/json" };
@@ -49,10 +44,10 @@ async function api(path, options) {
   try {
     data = await response.json();
   } catch (e) {
-    /* no JSON body */
+    
   }
 
-  // Not logged in (or the backend restarted): back to the login page
+
   if (response.status === 401 && path !== "/auth/login") {
     clearSession();
     location.href = "index.html";
@@ -67,7 +62,7 @@ async function api(path, options) {
   return data;
 }
 
-// Stops names like <script> from being treated as HTML
+
 function escapeHtml(value) {
   return String(value === null || value === undefined ? "" : value)
     .replace(/&/g, "&amp;")
@@ -92,7 +87,7 @@ const MONTHS = [
   "Dec",
 ];
 
-// '2026-12-01' -> '01 Dec 2026'
+
 function formatDate(iso) {
   if (!iso) return "";
   const parts = String(iso).substring(0, 10).split("-");
@@ -106,7 +101,7 @@ function formatUGX(n) {
   return "UGX " + formatNumber(n);
 }
 
-// Today's date as 'YYYY-MM-DD' in the computer's own time zone
+
 function today() {
   const d = new Date();
   return (
@@ -123,7 +118,7 @@ function setText(id, text) {
   if (el) el.textContent = text;
 }
 
-// Green or red message under the page title
+
 function showMessage(text, type) {
   let box = $("message");
   if (!box) {
@@ -144,7 +139,7 @@ function clearMessage() {
   }
 }
 
-// Fills a <select> with <option>s. first = optional { value, label } option at the top.
+
 function fillSelect(select, rows, valueKey, labelFn, first) {
   let html = first
     ? '<option value="' +
@@ -167,7 +162,7 @@ function fillSelect(select, rows, valueKey, labelFn, first) {
   select.innerHTML = html;
 }
 
-// Fills a table body; shows a "nothing here" row if the list is empty
+
 function fillRows(tbodyId, rows, rowFn, columns, emptyText) {
   $(tbodyId).innerHTML = rows.length
     ? rows.map(rowFn).join("")
@@ -178,7 +173,7 @@ function fillRows(tbodyId, rows, rowFn, columns, emptyText) {
       "</td></tr>";
 }
 
-// Buttons shown in the Actions column
+
 function actionButtons(id) {
   return (
     '<button type="button" class="btn-secondary btn-small" data-action="edit" data-id="' +
